@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: ;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .weather-card {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: white;
+      border-radius: 20px;
+      padding: 30px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      padding: 5px 15px;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: white;
+      font-size: 16px;
+      width: 80%;
+    }
+
+    .search-box button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-size: 18px;
+    }
+
+    .weather-icon {
+      font-size: 60px;
+      margin: 15px 0;
+    }
+
+    .temperature {
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+    .city {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-around;
+      font-size: 14px;
+    }
+
+    .details div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-card">
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name">
+      <button onclick="getWeather()">🔍</button>
+    </div>
+
+    <div class="weather-icon">⛅</div>
+    <div class="temperature" id="temperature">--°C</div>
+    <div class="city" id="cityName">City</div>
+
+    <div class="details">
+      <div>
+        <span id="humidity">--%</span>
+        <small>Humidity</small>
+      </div>
+      <div>
+        <span id="wind">-- km/h</span>
+        <small>Wind Speed</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_KEY = "54c72440554cb307195b02ab40547117";
+
+    async function getWeather() {
+      const city = document.getElementById("cityInput").value.trim();
+      const cityName = document.getElementById("cityName");
+      const temp = document.getElementById("temperature");
+      const humidity = document.getElementById("humidity");
+      const wind = document.getElementById("wind");
+      const icon = document.querySelector(".weather-icon");
+
+      if (!city) {
+        alert("Please enter a city name!");
+        return;
+      }
+
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.cod !== 200) {
+          alert("City not found!");
+          return;
+        }
+
+        cityName.innerText = data.name;
+        temp.innerText = `${Math.round(data.main.temp)}°C`;
+        humidity.innerText = `${data.main.humidity}%`;
+        wind.innerText = `${data.wind.speed} km/h`;
+
+        // Set weather icon
+        const weather = data.weather[0].main.toLowerCase();
+        if (weather.includes("cloud")) {
+          icon.innerText = "☁️";
+        } else if (weather.includes("rain")) {
+          icon.innerText = "🌧️";
+        } else if (weather.includes("clear")) {
+          icon.innerText = "☀️";
+        } else if (weather.includes("snow")) {
+          icon.innerText = "❄️";
+        } else {
+          icon.innerText = "⛅";
+        }
+
+      } catch (error) {
+        alert("Error fetching weather data!");
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
