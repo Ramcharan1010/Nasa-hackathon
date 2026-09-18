@@ -1,0 +1,1 @@
+🌤️ Weather App | 🌍 Real-time weather information using the OpenWeatherMap API. 🔎 Search any city to view temperature, humidity, wind speed & dynamic weather icons. 💻 Built with HTML, CSS & JavaScript using Fetch API and async/await.
